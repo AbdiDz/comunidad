@@ -1,0 +1,537 @@
+/* ===== VARIABLES GLOBALES ===== */
+:root {
+  --primary: #4361ee;
+  --primary-dark: #3a0ca3;
+  --secondary: #3f37c9;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --gray: #6c757d;
+  --light-gray: #e9ecef;
+  --success: #4cc9f0;
+  --danger: #f72585;
+  --warning: #f8961e;
+  --info: #4895ef;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+/* ===== ESTILOS BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f5f7fa;
+  color: var(--dark);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* ===== ESTRUCTURA PRINCIPAL ===== */
+.seccion-comentarios {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+}
+
+/* ===== CABECERA ===== */
+.encabezado {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.encabezado h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== BARRA DE BÚSQUEDA ===== */
+.busqueda {
+  display: flex;
+  width: auto;         /* ancho solo lo necesario */
+  max-width: 500px;    /* o el que tú quieras */
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50px;
+  overflow: hidden;    /* para que no sobresalga nada */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+}
+
+.busqueda:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.busqueda input {
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--dark);
+  padding: 0.75rem 1.25rem;
+  outline: none;
+}
+
+.busqueda input::placeholder {
+  color: var(--gray);
+}
+
+.busqueda button {
+  background: var(--primary-dark);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.75rem 1.5rem;
+  transition: var(--transition);
+}
+
+.busqueda button:hover {
+  background: #2a0a8a;
+}
+
+
+/* ===== ÁREA DE USUARIO ===== */
+.encabezado > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+}
+
+.encabezado > div span strong {
+  color: #a5d8ff;
+  font-weight: 600;
+}
+
+.encabezado form button {
+  padding: 0.5rem 1rem;
+  background: var(--danger);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.encabezado form button:hover {
+  background: #d90452;
+  transform: translateY(-2px);
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor-comentarios {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  padding: 2rem;
+  flex-grow: 1;
+  min-height: 0;
+}
+
+/* ===== LISTA DE COMENTARIOS ===== */
+.comentarios-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  max-height: calc(90vh - 180px);
+  padding-right: 10px;
+}
+
+/* ===== TARJETA DE COMENTARIO ===== */
+.comentario {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  position: relative;
+  border: 1px solid var(--light-gray);
+}
+
+.comentario:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.comentario::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--primary), var(--secondary));
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.comentario-principal h3 {
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.5rem;
+}
+
+.comentario-principal p {
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.comentario img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== RESPUESTAS ===== */
+.respuestas {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--light-gray);
+}
+
+.respuestas h4 {
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.respuesta {
+  background: var(--light);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--info);
+}
+
+.respuesta p {
+  margin: 0;
+  color: var(--dark);
+  font-size: 0.9rem;
+}
+
+.respuesta small {
+  font-size: 0.75rem;
+  color: var(--gray);
+}
+
+/* ===== FORMULARIO DE RESPUESTA ===== */
+form[style*="margin-top: 15px"] {
+  margin-top: 1.5rem !important;
+}
+
+form[style*="margin-top: 15px"] div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+form[style*="margin-top: 15px"] input {
+  flex-grow: 1;
+  padding: 0.75rem 1rem !important;
+  border: 1px solid var(--light-gray) !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  transition: var(--transition) !important;
+}
+
+form[style*="margin-top: 15px"] input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2) !important;
+  outline: none !important;
+}
+
+form[style*="margin-top: 15px"] button {
+  padding: 0.75rem 1.5rem !important;
+  background: var(--primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+form[style*="margin-top: 15px"] button:hover {
+  background: var(--primary-dark) !important;
+}
+
+/* ===== FORMULARIO DE COMENTARIO ===== */
+.formulario {
+  position: sticky;
+  top: 1rem;
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--light-gray);
+  height: fit-content;
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.formulario h3 {
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+  margin-bottom: 1.5rem;
+}
+
+.formulario input[type="text"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.formulario input[type="text"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+  outline: none;
+}
+
+.formulario > div[style*="position: relative;"] {
+  position: relative !important;
+  margin-bottom: 1rem !important;
+  height: 150px;
+}
+
+.formulario textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  max-height: 200px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  resize: vertical;
+  overflow-y: auto;
+}
+
+.formulario > div[style*="position: relative;"] button {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 15px !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 1.5rem !important;
+  cursor: pointer !important;
+  color: var(--gray) !important;
+  transition: var(--transition) !important;
+}
+
+.formulario > div[style*="position: relative;"] button:hover {
+  color: var(--primary) !important;
+  transform: scale(1.1) !important;
+}
+
+#imagenNombre {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+
+.boton {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.boton:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#sidebar {
+    --width: 280px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--width);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 2rem 1.5rem;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+  }
+  #sidebar.active {
+    transform: translateX(0);
+  }
+  #sidebar .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  #sidebar .sidebar-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  #sidebar #closeSidebar {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: var(--transition);
+  }
+  #sidebar #closeSidebar:hover {
+    color: var(--warning);
+    transform: scale(1.2);
+  }
+  #sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+  }
+  #sidebar ul li {
+    margin-bottom: 1.2rem;
+  }
+  #sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    display: block;
+  }
+  #sidebar ul li a:hover {
+    color: var(--warning);
+  }
+
+  /* Animaciones para el botón toggle */
+  #toggleNavbar {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+  #toggleNavbar.fade-out {
+    opacity: 0;
+    pointer-events: none; /* para que no se pueda clickear mientras está oculto */
+  }
+  #toggleNavbar.fade-in {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+.comentario {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .seccion-comentarios {
+    height: auto;
+    margin: 1rem;
+  }
+
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .encabezado h1 {
+    font-size: 1.5rem;
+  }
+
+  .busqueda {
+    width: 100%;
+    max-width: none;
+    border-radius: 12px;
+  }
+
+  .contenedor-comentarios {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .comentarios-lista {
+    max-height: none;
+    padding-right: 0;
+  }
+
+  .formulario {
+    position: static;
+    top: auto;
+    max-height: none;
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .formulario h3 {
+    font-size: 1.1rem;
+  }
+
+  .comentario-principal h3 {
+    font-size: 1.1rem;
+  }
+
+  .comentario {
+    padding: 1rem;
+  }
+
+  .respuesta {
+    padding: 0.75rem;
+  }
+
+  form[style*="margin-top: 15px"] div {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  form[style*="margin-top: 15px"] button {
+    width: 100%;
+  }
+
+  .encabezado > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

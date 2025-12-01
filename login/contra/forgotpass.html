@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="css/forgotpass.css" />
+</head>
+<body>
+
+<div class="wrapper fadeInDown">
+  <div id="formContent">
+
+    <h2 class="active">Recuperar Contraseña</h2>
+
+    <div class="fadeIn first">
+      <img src="image/recpass.gif" id="icon" alt="User Icon" style="max-width: 50%; height: auto; display: block; margin: 0 auto;" />
+    </div>
+
+    <form id="recoverForm" method="POST" novalidate>
+      <input type="email" id="email" name="email" placeholder="Email registrado" required />
+      <div id="emailFeedback" style="color: red; font-size: 0.9em; margin-top: 3px;"></div>
+
+      <input type="password" id="newPassword" name="newPassword" placeholder="Nueva contraseña" required />
+      <div id="passwordRules" style="color: red; font-size: 0.9em; margin-top: 5px;"></div>
+
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirmar nueva contraseña" required />
+      <div id="confirmPasswordFeedback" style="color: red; font-size: 0.9em; margin-top: 5px;"></div>
+
+      <div id="recoverMessage" style="color: red; font-size: 0.9em; margin-top: 5px;"></div>
+
+      <input type="hidden" name="action" value="recover" />
+      <input type="submit" value="Cambiar Contraseña" />
+
+      <div class="back-to-home">
+        <a href="../../" class="home-button"><i class="fas fa-home"></i> Volver al Inicio</a>
+      </div>
+    </form>
+
+    <div id="formFooter">
+      <a class="underlineHover" href="../">¿Ya tienes cuenta? Iniciar sesión</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Variables de DOM
+  const emailInput = document.getElementById("email");
+  const emailFeedback = document.getElementById("emailFeedback");
+  const passwordInput = document.getElementById("newPassword");
+  const passwordRules = document.getElementById("passwordRules");
+  const confirmPasswordInput = document.getElementById("confirmPassword");
+  const confirmPasswordFeedback = document.getElementById("confirmPasswordFeedback");
+  const recoverMessage = document.getElementById("recoverMessage");
+  const form = document.getElementById("recoverForm");
+
+  // Validar que NO tenga números consecutivos (ej: 12, 23, 34, etc)
+  function hasConsecutiveNumbers(password) {
+    for (let i = 0; i < password.length - 1; i++) {
+      let first = password.charCodeAt(i);
+      let second = password.charCodeAt(i + 1);
+      // Verifica si ambos son números y si el segundo es consecutivo del primero
+      if (first >= 48 && first <= 57 && second >= 48 && second <= 57) {
+        if (second === first + 1) return true;
+      }
+    }
+    return false;
+  }
+
+  // Función para validar password localmente
+  function validatePassword(password) {
+    let errors = [];
+    if (password.length < 8) errors.push("⚠️ Mínimo 8 caracteres.");
+    if (!/[!@#$%^&*(),.?\":{}|<>]/.test(password)) errors.push("⚠️ Debe incluir al menos un símbolo especial.");
+    if (/([a-zA-Z0-9!@#$%^&*(),.?\":{}|<>])\1/.test(password)) errors.push("⚠️ No se permiten caracteres repetidos consecutivos.");
+    if (hasConsecutiveNumbers(password)) errors.push("⚠️ No debe contener números consecutivos (ejemplo: 12, 23).");
+    return errors;
+  }
+
+  // Validar email con debounce para no saturar servidor
+  let emailTimeout;
+  emailInput.addEventListener("input", () => {
+    clearTimeout(emailTimeout);
+    emailFeedback.textContent = "Comprobando...";
+    const emailVal = emailInput.value.trim();
+
+    if (!emailVal || !/\S+@\S+\.\S+/.test(emailVal)) {
+      emailFeedback.style.color = "red";
+      emailFeedback.textContent = "Introduce un correo válido.";
+      return;
+    }
+
+    emailTimeout = setTimeout(() => {
+      fetch("check_email.php?email=" + encodeURIComponent(emailVal))
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.exists) {
+            emailFeedback.style.color = "green";
+            emailFeedback.textContent = "Correo encontrado ✔️";
+          } else {
+            emailFeedback.style.color = "red";
+            emailFeedback.textContent = "Correo no registrado.";
+          }
+        })
+        .catch(() => {
+          emailFeedback.style.color = "red";
+          emailFeedback.textContent = "Error al validar correo.";
+        });
+    }, 500);
+  });
+
+  // Validar password en tiempo real
+  passwordInput.addEventListener("input", () => {
+    const errors = validatePassword(passwordInput.value);
+    if (errors.length > 0) {
+      passwordRules.innerHTML = errors.join("<br>");
+    } else {
+      passwordRules.innerHTML = "";
+    }
+    validatePasswordsMatch();
+  });
+
+  // Validar en tiempo real si las contraseñas coinciden
+  function validatePasswordsMatch() {
+    if (confirmPasswordInput.value === "") {
+      confirmPasswordFeedback.textContent = "";
+      return false;
+    }
+    if (passwordInput.value === confirmPasswordInput.value) {
+      confirmPasswordFeedback.style.color = "green";
+      confirmPasswordFeedback.textContent = "Las contraseñas coinciden ✔️";
+      return true;
+    } else {
+      confirmPasswordFeedback.style.color = "red";
+      confirmPasswordFeedback.textContent = "Las contraseñas no coinciden.";
+      return false;
+    }
+  }
+
+  confirmPasswordInput.addEventListener("input", validatePasswordsMatch);
+
+  // Manejar submit
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const emailVal = emailInput.value.trim();
+    const passwordVal = passwordInput.value;
+    const confirmPasswordVal = confirmPasswordInput.value;
+
+    recoverMessage.textContent = "";
+
+    // Validar email
+    if (!emailVal || !/\S+@\S+\.\S+/.test(emailVal)) {
+      emailFeedback.style.color = "red";
+      emailFeedback.textContent = "Introduce un correo válido.";
+      return;
+    }
+    if (emailFeedback.textContent !== "Correo encontrado ✔️") {
+      emailFeedback.style.color = "red";
+      emailFeedback.textContent = "Correo no registrado.";
+      return;
+    }
+
+    // Validar password
+    const passwordErrors = validatePassword(passwordVal);
+    if (passwordErrors.length > 0) {
+      passwordRules.innerHTML = passwordErrors.join("<br>");
+      return;
+    } else {
+      passwordRules.innerHTML = "";
+    }
+
+    // Validar que las contraseñas coincidan
+    if (passwordVal !== confirmPasswordVal) {
+      confirmPasswordFeedback.style.color = "red";
+      confirmPasswordFeedback.textContent = "Las contraseñas no coinciden.";
+      return;
+    } else {
+      confirmPasswordFeedback.textContent = "";
+    }
+
+    // Enviar datos al servidor si todo ok
+    const formData = new FormData(form);
+    fetch("procesar_cambio.php", {
+      method: "POST",
+      body: formData,
+    })
+      .then((res) => res.text())
+      .then((data) => {
+        if (data.includes("✅")) {
+          recoverMessage.style.color = "green";
+          recoverMessage.innerHTML = "Contraseña actualizada 🎉 Redirigiendo...";
+          setTimeout(() => (window.location.href = "../"), 2000);
+        } else {
+          recoverMessage.style.color = "red";
+          recoverMessage.innerHTML = data;
+        }
+      })
+      .catch(() => {
+        recoverMessage.style.color = "red";
+        recoverMessage.innerHTML = "❌ Error al conectar con el servidor.";
+      });
+  });
+</script>
+
+</body>
+</html>
